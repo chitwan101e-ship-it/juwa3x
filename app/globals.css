@@ -120,3 +120,6 @@ footer>div{flex-wrap:wrap}
 .phone-close svg{width:13px;height:13px}
 @media(max-height:760px){.facebook-phone p{display:none}}
 @media(max-width:700px){.facebook-phone{width:172px;left:8px;right:auto;bottom:8px;padding:14px 10px 8px;border-radius:16px}.facebook-phone h2{font-size:13px}.facebook-phone p{display:none}.facebook-phone>a{font-size:10px;padding:6px 8px}.phone-brand{letter-spacing:.4px}}
+.article-shot{margin:18px 0 4px}
+.article-shot img{width:100%;height:auto;border-radius:12px;border:1px solid #ffffff18;background:#120c18}
+.article-shot figcaption{margin-top:8px;color:#b7a7c2;font-size:13px;line-height:1.5}
