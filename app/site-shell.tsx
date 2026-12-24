@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
-import {Menu,X,BookOpen,ArrowUpRight} from 'lucide-react';
+import {Menu,X,ArrowUpRight} from 'lucide-react';
 export function SiteHeader(){
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -68,7 +68,7 @@ export function SiteHeader(){
     };
   }, []);
 
-  return <div className={compact ? 'site-top nav-hidden' : 'site-top'}><div className="responsible-banner">⚠️ 18+ Only | For Entertainment Purposes Only | Play Responsibly</div><header className="wrap header" ref={headerRef}><a className="brand" href="/" aria-label="JUWA3X home" ref={brandRef}><img src="/art/juwa3x-logo.png" alt="JUWA3X Online" width="1718" height="914"/></a><nav className={open ? 'open' : ''} aria-label="Main navigation" aria-hidden={compact} inert={compact || undefined}>{[['/','Home'],['/game-worlds','Game worlds'],['/blog','Blog'],['/faq','FAQ'],['/about','About'],['/contact','Contact']].map(([url,label])=><a key={url} href={url} aria-current={activePath===url?'page':undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav><div className="header-actions" aria-hidden={compact} inert={compact || undefined}><a className="button header-link" href="/faq"><BookOpen size={17}/> Juwa777 FAQ <ArrowUpRight size={17}/></a><button className="menu" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header></div>;
+  return <div className={compact ? 'site-top nav-hidden' : 'site-top'}><div className="responsible-banner">⚠️ 18+ Only | For Entertainment Purposes Only | Play Responsibly</div><header className="wrap header" ref={headerRef}><a className="brand" href="/" aria-label="JUWA3X home" ref={brandRef}><img src="/art/juwa3x-logo.png" alt="JUWA3X Online" width="1718" height="914"/></a><nav className={open ? 'open' : ''} aria-label="Main navigation" aria-hidden={compact} inert={compact || undefined}>{[['/','Home'],['/game-worlds','Game worlds'],['/blog','Blog'],['/faq','FAQ'],['/about','About'],['/contact','Contact']].map(([url,label])=><a key={url} href={url} aria-current={activePath===url?'page':undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav><div className="header-actions" aria-hidden={compact} inert={compact || undefined}><a className="button header-link" href="https://clashcasino.xyz" target="_blank" rel="sponsored noreferrer">Join now <ArrowUpRight size={17}/></a><button className="menu" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header></div>;
 }
 export function SiteFooter(){return <footer className="wrap"><a className="footer-wordmark" href="/">JUWA<span>3X</span></a><p>Independent Juwa777 guide on juwa3x.com · Not an official Juwa service.<br/>Artwork and trademarks belong to their respective owners. Just for fun; no real money or redeemable rewards.</p><div><a href="/faq">Juwa777 FAQ</a><a href="/journal/juwa777-download-guide">Download Juwa 777</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a><a href="/#home">Back to top ↑</a></div></footer>}
 

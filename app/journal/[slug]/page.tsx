@@ -44,7 +44,7 @@ export default async function Article({params}:{params:Promise<{slug:string}>}){
         </div>
       )}
       <div className={isDownloadGuide?'article-body download-guide-foot':'article-body'}>
-        <aside>JUWA3X is an independent editorial blog about Juwa777, not the official Juwa service. {a.sourceUrl ? a.sourceUrl.includes('youtu') ? <><a href={a.sourceUrl} rel="noreferrer" target="_blank">{a.sourceTitle}</a>. </> : <><a href={a.sourceUrl} rel="noreferrer" target="_blank">{a.sourceTitle}</a> on the Juwa777 blog. </> : <><a href="https://www.juwa777.com/games" rel="noreferrer" target="_blank">Juwa777 games</a>. </>}<a href="/contact">Contact & support</a>.</aside>
+        <aside>JUWA3X is an independent editorial blog about Juwa777, not the official Juwa service. {a.sourceUrl?.includes('youtu') ? <><a href={a.sourceUrl} rel="noreferrer" target="_blank">{a.sourceTitle}</a>. </> : <><a href="/game-worlds">Juwa777 games</a>. </>}<a href="/contact">Contact & support</a>.</aside>
         <p><a className="read-link" href="/game-worlds">Explore the full game gallery & free mini-games →</a></p>
         <nav className="article-guides" aria-label="Related Juwa777 guides">{[['/faq','Juwa777 FAQ'],['/journal/juwa777-download-guide','Download Juwa 777'],['/journal/juwa777-no-deposit-bonus','Juwa 777 bonus'],['/journal/juwa777-app-troubleshooting','Juwa 777 troubleshooting'],['/game-worlds','Juwa777 games']].filter(([href])=>href!=='/journal/'+slug).map(([href,label])=><a key={href} href={href}>{label}</a>)}</nav>
         <h2>Keep exploring</h2>
