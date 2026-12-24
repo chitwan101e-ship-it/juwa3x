@@ -123,3 +123,36 @@ footer>div{flex-wrap:wrap}
 .article-shot{margin:18px 0 4px}
 .article-shot img{width:100%;height:auto;border-radius:12px;border:1px solid #ffffff18;background:#120c18}
 .article-shot figcaption{margin-top:8px;color:#b7a7c2;font-size:13px;line-height:1.5}
+.download-article h1{max-width:920px}
+.download-guide,.download-guide-foot{max-width:760px}
+.download-guide a{color:#ffdc8e;text-decoration:underline;text-underline-offset:3px}
+.download-intro{font-size:18px;line-height:1.8;color:#d5cce0;margin-bottom:32px}
+.download-panel,.download-card{background:#1b1226;border:1px solid #e3b96738;border-radius:16px;padding:22px 22px 20px}
+.download-guide section{margin-bottom:36px}
+.download-guide h2{font-size:28px;letter-spacing:-.6px;margin-bottom:14px}
+.download-guide h3{font-size:20px;letter-spacing:-.3px;margin:0 0 10px}
+.download-guide p{font-size:16px;line-height:1.8;color:#cfc4d8}
+.download-jumps,.download-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.download-jumps .button,.download-cta .button,.download-steps .button{text-decoration:none}
+.download-help{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.download-help a{font-size:16px}
+.download-info{display:grid;gap:0;margin:0;border:1px solid #e3b96738;border-radius:16px;overflow:hidden;background:#1b1226}
+.download-info>div{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:14px 18px;border-top:1px solid #ffffff12}
+.download-info>div:first-child{border-top:0}
+.download-info dt{margin:0;color:#ffd46c;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.download-info dd{margin:0;color:#fff6e7}
+.download-video-block{margin:22px 0 8px}
+.download-video-block h3{margin-bottom:14px}
+.ios-guide-video{max-width:24rem;margin:0 auto;border-radius:8px;overflow:hidden;background:#171717;border:1px solid #ffffff18}
+.ios-guide-video-frame{position:relative;width:100%;aspect-ratio:9/16;max-height:500px}
+.ios-guide-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.download-video-caption{margin:8px 0 0;text-align:center;font-size:14px;color:#b7a7c2}
+.secondary-download{display:inline-flex;margin-top:16px;padding:10px 16px;border:1px solid #ffd46c;border-radius:10px;color:#ffd46c;font-weight:700;text-decoration:none}
+.secondary-download:hover{background:#ffd46c18}
+.download-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.download-steps li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+.download-step-num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(115deg,#ffe28e,#f8aa37);color:#251204;font-weight:800}
+.download-note{margin:10px 0 0;padding:10px 12px;border-left:3px solid #ffd46c;background:#26182f;color:#e6d8b0;font-size:14px}
+.download-features{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.download-features .download-card p{margin:0}
+@media(max-width:700px){.download-info>div{grid-template-columns:1fr;gap:4px}.download-features{grid-template-columns:1fr}.download-steps li{grid-template-columns:36px 1fr}.download-step-num{width:36px;height:36px;font-size:14px}.download-guide h2{font-size:24px}}
