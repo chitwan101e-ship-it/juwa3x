@@ -133,7 +133,8 @@ footer>div{flex-wrap:wrap}
 .download-guide h3{font-size:20px;letter-spacing:-.3px;margin:0 0 10px}
 .download-guide p{font-size:16px;line-height:1.8;color:#cfc4d8}
 .download-jumps,.download-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
-.download-jumps .button,.download-cta .button,.download-steps .button{text-decoration:none}
+.download-guide a.button,.download-guide a.button:hover,.download-guide a.button:focus-visible{color:#251204;text-decoration:none}
+.download-guide a.secondary-download,.download-guide a.secondary-download:hover,.download-guide a.secondary-download:focus-visible{color:#ffd46c;text-decoration:none}
 .download-help{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .download-help a{font-size:16px}
 .download-info{display:grid;gap:0;margin:0;border:1px solid #e3b96738;border-radius:16px;overflow:hidden;background:#1b1226}

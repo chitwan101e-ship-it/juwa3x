@@ -74,7 +74,7 @@ export default function OfferBar() {
   if (!open) return null;
   const loop = [...covers, ...covers];
   return (
-    <div className="offer-bar" role="region" aria-label="50% Sign Up bonus offer">
+    <div className="offer-bar" role="region" aria-label="100% Sign Up bonus offer">
       <div className="offer-bar-inner">
         <div className="offer-marquee-wrap" aria-hidden="true">
           <div className="offer-marquee">
@@ -86,7 +86,7 @@ export default function OfferBar() {
         <a className="offer-bar-link" href={claimUrl} target="_blank" rel="sponsored noreferrer">
           <div className="offer-copy">
             <div className="offer-kicker"><span className="offer-ad">AD</span> Limited Time Offer</div>
-            <div className="offer-line"><span>50%</span> Sign Up bonus. Claim it now.</div>
+            <div className="offer-line"><span>100%</span> Sign Up bonus. Claim it now.</div>
             <div className="offer-timer">Ends in <span className="offer-clock">{formatLeft(left)}</span></div>
           </div>
           <span className="offer-claim">Claim Now</span>
