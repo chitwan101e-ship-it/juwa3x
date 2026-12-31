@@ -95,7 +95,7 @@ export default function TriviaPopup() {
         <p className="trivia-expire">Trivia expires on October 1, 2026.</p>
         <h2 id="trivia-title">{finished ? 'You finished the trivia.' : 'Participate in trivia and get qualified for $3 credits'}</h2>
         {finished ? (
-          <p>You answered all 4 Juwa777 questions. This quiz is for fun on juwa3x.com. It does not add $3 to a Juwa777 account, and it is not cash you can withdraw. Entertainment only. 18+.</p>
+          <p>You answered all 4 Juwa777 questions. This quiz is for fun on juwa3x.com. It does not add $3 to a Juwa777 account, and it is not cash you can withdraw.</p>
         ) : (
           <>
             <p className="trivia-progress">Question {step + 1} of {questions.length}</p>

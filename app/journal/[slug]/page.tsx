@@ -17,7 +17,20 @@ export default async function Article({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
   const a=articles.find(a=>a.slug===slug);
   if(!a)notFound();
-  const related=articles.filter(x=>x.slug!==slug).slice(0,2);
+  const relatedSlugs: Record<string, string[]> = {
+    'what-is-juwa777': ['juwa777-download-guide', 'juwa777-login'],
+    'juwa777-download-guide': ['juwa777-login', 'juwa777-app-troubleshooting'],
+    'juwa777-login': ['juwa777-download-guide', 'juwa-2-vs-juwa-777'],
+    'juwa-2-vs-juwa-777': ['what-is-juwa777', 'juwa777-download-guide'],
+    'juwa777-no-deposit-bonus': ['what-is-juwa777', 'juwa777-login'],
+    'juwa777-app-troubleshooting': ['juwa777-download-guide', 'juwa777-login'],
+    'reel-design': ['three-game-formats', 'underwater-worlds'],
+    'underwater-worlds': ['three-game-formats', 'reel-design'],
+    'three-game-formats': ['reel-design', 'underwater-worlds'],
+  };
+  const related=(relatedSlugs[slug] || []).map(id=>articles.find(x=>x.slug===id)).filter((item): item is typeof articles[number] => Boolean(item));
+  const fallbackRelated=articles.filter(x=>x.slug!==slug).slice(0,2);
+  const keepExploring=related.length ? related : fallbackRelated;
   const isDownloadGuide=slug==='juwa777-download-guide';
   return (
     <main className={'article wrap'+(isDownloadGuide?' download-article':'')}>
@@ -44,11 +57,11 @@ export default async function Article({params}:{params:Promise<{slug:string}>}){
         </div>
       )}
       <div className={isDownloadGuide?'article-body download-guide-foot':'article-body'}>
-        <aside>JUWA3X is an independent editorial blog about Juwa777, not the official Juwa service. {a.sourceUrl?.includes('youtu') ? <><a href={a.sourceUrl} rel="noreferrer" target="_blank">{a.sourceTitle}</a>. </> : <><a href="/game-worlds">Juwa777 games</a>. </>}<a href="/contact">Contact & support</a>.</aside>
+        <aside>{a.sourceUrl?.includes('youtu') ? <><a href={a.sourceUrl} rel="noreferrer" target="_blank">{a.sourceTitle}</a>. </> : <><a href="/game-worlds">Juwa777 games</a>. </>}<a href="/contact">Contact & support</a>.</aside>
         <p><a className="read-link" href="/game-worlds">Explore the full game gallery & free mini-games →</a></p>
-        <nav className="article-guides" aria-label="Related Juwa777 guides">{[['/faq','Juwa777 FAQ'],['/journal/juwa777-download-guide','Download Juwa 777'],['/journal/juwa777-no-deposit-bonus','Juwa 777 bonus'],['/journal/juwa777-app-troubleshooting','Juwa 777 troubleshooting'],['/game-worlds','Juwa777 games']].filter(([href])=>href!=='/journal/'+slug).map(([href,label])=><a key={href} href={href}>{label}</a>)}</nav>
+        <nav className="article-guides" aria-label="Related Juwa 777 guides">{[['/journal/what-is-juwa777','What is Juwa'],['/faq','Juwa 777 FAQ'],['/journal/juwa777-download-guide','Download Juwa 777'],['/journal/juwa777-login','Juwa 777 login'],['/journal/juwa-2-vs-juwa-777','Juwa 2.0'],['/journal/reel-design','Juwa777 slots'],['/journal/underwater-worlds','Fish games'],['/journal/juwa777-app-troubleshooting','Troubleshooting'],['/game-worlds','Juwa777 games']].filter(([href])=>href!=='/journal/'+slug).map(([href,label])=><a key={href} href={href}>{label}</a>)}</nav>
         <h2>Keep exploring</h2>
-        {related.map(r=><p key={r.slug}><a className="read-link" href={'/journal/'+r.slug}>{r.title} →</a></p>)}
+        {keepExploring.map(r=><p key={r.slug}><a className="read-link" href={'/journal/'+r.slug}>{r.title} →</a></p>)}
         <a className="button" href="/blog">Back to all stories →</a>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'BlogPosting',headline:a.title,description:a.description,image:origin+a.image,mainEntityOfPage:origin+'/journal/'+a.slug,author:{'@type':'Organization',name:'JUWA3X Editorial',url:origin+'/about'},publisher:{'@type':'Organization',name:'JUWA3X',url:origin},dateModified:a.reviewedAt || '2026-09-21'})}}/>

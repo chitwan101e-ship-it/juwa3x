@@ -2,8 +2,8 @@ import Home from './home-client';
 import {pageMeta} from './seo';
 
 export const metadata = pageMeta(
-  'Juwa777 Guides | Download, Bonuses & Games | juwa3x.com',
-  'Independent Juwa777 and Juwa 777 guides for Android and iPhone download, slots, fish games, keno, bonuses, and the FAQ. Entertainment only. 18+.',
+  'JUWA3X | Juwa 777 Guides for Download, Login & Games',
+  'Juwa 777 guides on juwa3x.com: Android and iPhone download, login help, slots, fish games, keno, and the FAQ. 18+.',
   '/',
 );
 

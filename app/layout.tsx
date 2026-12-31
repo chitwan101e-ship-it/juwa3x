@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import OfferBar from './offer-bar';
 import {SiteHeader, SiteFooter} from './site-shell';
+import {JoinNowPopup} from './join-now';
 import {origin, jsonLd} from './seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
-  title: {default: 'Juwa777 Guides | Download, Bonuses & Games | juwa3x.com', template: '%s'},
-  description: 'Independent Juwa777 and Juwa 777 guides for Android and iPhone download, slots, fish games, keno, bonuses, and the FAQ. Entertainment only. 18+.',
+  title: {default: 'JUWA3X | Juwa 777 Guides for Download, Login & Games', template: '%s'},
+  description: 'Juwa 777 guides on juwa3x.com for Android and iPhone download, login, slots, fish games, keno, and the FAQ. 18+.',
   icons: {icon: [{url: '/favicon.png', type: 'image/png', sizes: '48x48'}], shortcut: '/favicon.png', apple: {url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'}},
 };
 
@@ -24,8 +24,9 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <SiteHeader/>
         <div id="main-content">{children}</div>
         <SiteFooter/>
-        <OfferBar/>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({'@context': 'https://schema.org', '@type': 'WebSite', name: 'JUWA3X', url: origin, description: 'Independent Juwa777 guides on juwa3x.com for the Android and iOS app, slots, fish shooting games, keno, download, and bonuses.', alternateName: 'juwa3x.com'})}}/>
+        <JoinNowPopup/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({'@context': 'https://schema.org', '@type': 'WebSite', name: 'JUWA3X', url: origin, description: 'Juwa 777 guides on juwa3x.com for download, login, slots, fish games, keno, and the FAQ.', alternateName: ['juwa3x.com', 'JUWA3X guides']})}}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({'@context': 'https://schema.org', '@type': 'Organization', name: 'JUWA3X', url: origin, logo: origin + '/art/juwa3x-logo.png', description: 'Juwa 777 guides, game covers, and download help on juwa3x.com.'})}}/>
       </body>
     </html>
   );

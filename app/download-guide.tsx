@@ -1,59 +1,57 @@
-const playUrl = 'https://clashcasino.xyz';
 const iosVideo = 'https://www.youtube.com/embed/hiIQrBmtJqg';
 
 const appInfo = [
   ['App Name', 'Juwa 777'],
-  ['Version', 'Latest'],
-  ['File Size', '69.06 MB'],
-  ['License', 'Free'],
-  ['System Requirements', 'Android 7.0 or higher / iOS compatible'],
+  ['Also searched as', 'Juwa777, Juwa, Juwa 777 APK'],
+  ['File Size', 'About 69.06 MB'],
+  ['License', 'Free to download'],
+  ['System Requirements', 'Android 7.0 or higher / iPhone via Safari'],
+  ['App Store / Google Play', 'Not listed as the official Juwa 777 app'],
 ] as const;
 
 const androidSteps = [
   {
-    title: 'Download the APK',
-    body: 'Get the latest Juwa 777 APK from the official Juwa 777 site so the file is the real app. The download is usually quick, depending on your connection.',
-    action: true,
+    title: 'Get the APK from the official Juwa download page',
+    body: 'Juwa 777 is not installed from Google Play. Open the official Juwa download page on the Android phone, then download the APK. Avoid mirror sites and files sent in chat.',
   },
   {
     title: 'Open the downloaded file',
-    body: 'When the download finishes, open your Downloads folder and tap juwa777.apk. A security warning is normal for apps installed outside the Play Store.',
+    body: 'When the download finishes, open your Downloads folder and tap the Juwa APK. A security warning is normal for apps installed outside the Play Store.',
   },
   {
     title: 'Allow the install if Android blocks it',
     body: 'If you see Installation Blocked, open Settings, then Security or Privacy. Turn on Unknown Sources or Install Unknown Apps so the phone can install this APK.',
-    note: 'Turn that setting on only while you install a file you trust from the official Juwa 777 site.',
+    note: 'Turn that setting on only while you install a file you trust from the official Juwa download page.',
   },
   {
     title: 'Finish the install',
     body: 'Tap the APK again and follow the prompts. Installation usually takes 30 to 60 seconds. You will see a confirmation when Juwa 777 is on the phone.',
   },
   {
-    title: 'Open the app',
-    body: 'Find the Juwa 777 icon on the home screen or in the app drawer and open it. Allow the permissions it asks for on first launch. Then you can browse slots, fish shooting games, keno, and the rest of the library.',
+    title: 'Open the app and use your player login',
+    body: 'Find the Juwa 777 icon and open it. The download does not create an account. Use the player login you were given, then browse slots, fish shooting games, and keno.',
   },
 ] as const;
 
 const features = [
-  ['100+ games', 'Slots, fish shooting games, keno, and instant-win titles in one app.'],
-  ['Official file', 'Use the official Juwa 777 site so you install the verified app.'],
-  ['Updates', 'New versions add games, fixes, and other app improvements.'],
-  ['Smooth play', 'The app is built for quick loads and responsive controls.'],
+  ['Slots, fish games, and keno', 'The lobby groups reel games, underwater fish tables, and keno titles in one app.'],
+  ['Official file only', 'Use the official Juwa download page so the APK or iPhone install is the real app.'],
+  ['Login is separate', 'Installing the app does not sign you in. Player login help is on the Juwa 777 login guide.'],
+  ['Juwa 2.0 is different', 'Juwa 2.0 is a separate app with its own login. Do not mix the two downloads.'],
 ] as const;
 
 export default function DownloadGuide() {
   return (
     <div className="article-body download-guide">
       <p className="download-intro">
-        This juwa3x.com guide explains how to{' '}
-        <a href="#android-installation">download and install Juwa 777</a> on Android and iPhone. Get the latest file from the official site, then follow the steps for your phone. Entertainment only. 18+.
+        This guide explains how to download Juwa 777 on Android and iPhone. Juwa 777 is also searched as Juwa777, Juwa, and Juwa 777 APK. Get the current installer from the official Juwa download page, then follow the steps for your phone.
       </p>
 
       <section className="download-panel">
         <h2>Quick start</h2>
         <p>Jump to the steps you need:</p>
         <div className="download-jumps">
-          <a className="button" href="#android-installation">Android install</a>
+          <a className="button" href="#android-installation">Android APK install</a>
           <a className="button" href="#ios-installation">iPhone install</a>
         </div>
       </section>
@@ -62,9 +60,10 @@ export default function DownloadGuide() {
         <h2>Related help</h2>
         <p>If you need more than the install steps:</p>
         <ul className="download-help">
-          <li><a href="/faq">How to log in to Juwa777</a></li>
-          <li><a href="/faq">Juwa admin login help</a></li>
+          <li><a href="/journal/juwa777-login">How to log in to Juwa 777</a></li>
+          <li><a href="/journal/juwa-2-vs-juwa-777">Juwa 2.0 vs Juwa 777</a></li>
           <li><a href="/journal/juwa777-app-troubleshooting">App troubleshooting</a></li>
+          <li><a href="/faq">Juwa777 FAQ</a></li>
         </ul>
       </section>
 
@@ -80,11 +79,18 @@ export default function DownloadGuide() {
         </dl>
       </section>
 
+      <section>
+        <h2>Is Juwa 777 on the App Store or Google Play?</h2>
+        <p>
+          The official Juwa 777 app is not listed on the Apple App Store or Google Play. Store listings that use a similar name are a different product unless the publisher matches the official Juwa download page. On Android the install is an APK. On iPhone the install starts in Safari, then iOS asks you to trust the developer profile.
+        </p>
+      </section>
+
       <section id="ios-installation">
         <h2>iPhone install</h2>
         <div className="download-card">
           <p>
-            On iPhone, get the iOS version from the official Juwa 777 site. After it downloads, open Settings, then General, then Device Management or Profiles &amp; Device Management, and trust the app. Follow the remaining prompts to finish.
+            On iPhone, open the official Juwa download page in Safari. After the iOS file downloads, open Settings, then General, then VPN &amp; Device Management or Profiles &amp; Device Management, and trust the app. Follow the remaining prompts to finish. An Android APK will not install on an iPhone.
           </p>
           <div className="download-video-block">
             <h3>iOS install video</h3>
@@ -101,14 +107,14 @@ export default function DownloadGuide() {
             </div>
             <p className="download-video-caption">Watch the iPhone install steps, including the trust screen.</p>
           </div>
-          <a className="secondary-download" href={playUrl} target="_blank" rel="sponsored noreferrer">Play Now</a>
+          <a className="read-link" href="/journal/juwa777-login">Next: Juwa 777 login →</a>
         </div>
       </section>
 
       <section id="android-installation">
         <h2>Android install</h2>
         <p>
-          Android needs the APK from the official site, then a few phone settings if the install is blocked. Free at least 100 MB before you start. These five steps cover the full Android install.
+          Android needs the APK from the official Juwa download page, then a few phone settings if the install is blocked. Free at least 100 MB before you start. These five steps cover the full Android install.
         </p>
         <ol className="download-steps">
           {androidSteps.map((step, index) => (
@@ -118,9 +124,6 @@ export default function DownloadGuide() {
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
                 {'note' in step && step.note ? <p className="download-note">{step.note}</p> : null}
-                {'action' in step && step.action ? (
-                  <a className="button" href={playUrl} target="_blank" rel="sponsored noreferrer">Play Now</a>
-                ) : null}
               </div>
             </li>
           ))}
@@ -141,10 +144,10 @@ export default function DownloadGuide() {
 
       <section>
         <h2>After you install</h2>
-        <p>Juwa 777 is a free app for Android and iOS. Once it is installed, open it and pick a slot, fish game, or keno title. The library has more than 100 games. Follow the steps above, and you can be in the app in a few minutes. Entertainment only. 18+.</p>
+        <p>Once Juwa 777 is installed, open it and sign in with the player login. The download alone does not add an account. If the app will not open, use the troubleshooting guide.</p>
         <div className="download-cta">
-          <a className="button" href={playUrl} target="_blank" rel="sponsored noreferrer">Play Now</a>
-          <a className="read-link" href="/game-worlds">Explore games →</a>
+          <a className="button" href="/journal/juwa777-login">Juwa 777 login guide</a>
+          <a className="read-link" href="/game-worlds">Browse Juwa777 games →</a>
         </div>
       </section>
     </div>

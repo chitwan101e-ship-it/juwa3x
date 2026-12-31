@@ -2,7 +2,7 @@ import type {MetadataRoute} from 'next';
 import {origin} from './seo';
 import {articles} from './stories';
 
-const updated = new Date('2026-12-24');
+const updated = new Date('2026-12-31');
 
 export default function sitemap(): MetadataRoute.Sitemap {
  const pages: {path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']}[] = [
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
    url: origin + '/journal/' + article.slug,
    lastModified: new Date(article.reviewedAt || '2026-09-21'),
    changeFrequency: 'monthly' as const,
-   priority: article.slug.startsWith('juwa777') ? 0.8 : 0.7,
+   priority: /^(juwa777|what-is-juwa|juwa-2)/.test(article.slug) ? 0.8 : 0.7,
   })),
  ];
 }

@@ -1,7 +1,8 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
-import {Menu,X,ArrowUpRight} from 'lucide-react';
+import {Menu,X} from 'lucide-react';
+import {JoinNowButton} from './join-now';
 export function SiteHeader(){
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -68,8 +69,8 @@ export function SiteHeader(){
     };
   }, []);
 
-  return <div className={compact ? 'site-top nav-hidden' : 'site-top'}><div className="responsible-banner">⚠️ 18+ Only | For Entertainment Purposes Only | Play Responsibly</div><header className="wrap header" ref={headerRef}><a className="brand" href="/" aria-label="JUWA3X home" ref={brandRef}><img src="/art/juwa3x-logo.png" alt="JUWA3X Online" width="1718" height="914"/></a><nav className={open ? 'open' : ''} aria-label="Main navigation" aria-hidden={compact} inert={compact || undefined}>{[['/','Home'],['/game-worlds','Game worlds'],['/blog','Blog'],['/faq','FAQ'],['/about','About'],['/contact','Contact']].map(([url,label])=><a key={url} href={url} aria-current={activePath===url?'page':undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav><div className="header-actions" aria-hidden={compact} inert={compact || undefined}><a className="button header-link" href="https://clashcasino.us/register" target="_blank" rel="sponsored noreferrer">Join now <ArrowUpRight size={17}/></a><button className="menu" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header></div>;
+  return <div className={compact ? 'site-top nav-hidden' : 'site-top'}><header className="wrap header" ref={headerRef}><a className="brand" href="/" aria-label="JUWA3X home" ref={brandRef}><img src="/art/juwa3x-logo.png" alt="JUWA3X Online" width="1718" height="914"/></a><nav className={open ? 'open' : ''} aria-label="Main navigation" aria-hidden={compact} inert={compact || undefined}>{[['/','Home'],['/game-worlds','Game worlds'],['/blog','Blog'],['/faq','FAQ'],['/about','About'],['/contact','Contact']].map(([url,label])=><a key={url} href={url} aria-current={activePath===url?'page':undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav><div className="header-actions" aria-hidden={compact} inert={compact || undefined}><JoinNowButton className="button header-link"/><button className="menu" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header></div>;
 }
-export function SiteFooter(){return <footer className="wrap"><a className="footer-wordmark" href="/">JUWA<span>3X</span></a><p>Independent Juwa777 guide on juwa3x.com · Not an official Juwa service.<br/>Artwork and trademarks belong to their respective owners. Just for fun; no real money or redeemable rewards.</p><div><a href="/faq">Juwa777 FAQ</a><a href="/journal/juwa777-download-guide">Download Juwa 777</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a><a href="/#home">Back to top ↑</a></div></footer>}
+export function SiteFooter(){return <><div className="responsible-banner">⚠️ 18+ Only | For Entertainment Purposes Only | Play Responsibly</div><footer className="wrap"><a className="footer-wordmark" href="/">JUWA<span>3X</span></a><p>Juwa 777 guides on juwa3x.com.<br/>Artwork and trademarks belong to their respective owners. Mini-games on juwa3x.com are just for fun, with no real money or redeemable rewards. Clash Casino is a separate sponsored play site.</p><div><a href="/journal/what-is-juwa777">What is Juwa</a><a href="/journal/juwa777-download-guide">Download</a><a href="/journal/juwa777-login">Login</a><a href="/journal/reel-design">Slots</a><a href="/journal/underwater-worlds">Fish games</a><a href="/journal/juwa-2-vs-juwa-777">Juwa 2.0</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a><a href="/#home">Back to top ↑</a></div></footer></>}
 
 

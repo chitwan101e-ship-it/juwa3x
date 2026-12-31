@@ -2,8 +2,8 @@ import SupportFaq, {groups} from '../support-faq';
 import {pageMeta, origin, jsonLd} from '../seo';
 
 export const metadata = pageMeta(
-  'Juwa777 FAQ | Login, Download & App Help | juwa3x.com',
-  'Juwa777 FAQ for login, the Juwa 777 download, bonuses, and app help. Entertainment only. 18+.',
+  'Juwa 777 FAQ | Download, Login, APK & App Help | JUWA3X',
+  'Juwa 777 FAQ on JUWA3X: Android APK, iPhone install, player login, Juwa 2.0, slots, fish games, and keno. 18+.',
   '/faq',
 );
 
@@ -15,9 +15,9 @@ export default function FaqPage() {
   })));
   return (
     <main className="wrap contact-page">
-      <p className="eyebrow">JUWA777 ON JUWA3X.COM</p>
-      <h1>Juwa777 FAQ</h1>
-      <p className="dek">Juwa, Juwa777, and Juwa 777 are names for the same free social gaming app for Android and iOS. These answers cover login, the download, bonuses, and the app. Account help is support@juwagame.com. This page does not collect a password. Entertainment only. 18+.</p>
+      <p className="eyebrow">JUWA3X FAQ</p>
+      <h1>Juwa 777 FAQ</h1>
+      <p className="dek">Juwa, Juwa777, and Juwa 777 are names people use for the same app. These answers cover the download, APK, iPhone install, player login, Juwa 2.0, and the games. Account help is support@juwagame.com. This page does not collect a password.</p>
       <SupportFaq/>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({
         '@context': 'https://schema.org',

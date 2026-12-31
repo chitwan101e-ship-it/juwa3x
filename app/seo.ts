@@ -1,5 +1,5 @@
 export const origin = 'https://www.juwa3x.com';
-const shareAlt = 'Juwa777 guides on juwa3x.com. Independent guide. Entertainment only. 18+.';
+const shareAlt = 'Juwa777 guides on juwa3x.com. Download, login, slots, fish games, and keno.';
 
 export function pageMeta(title: string, description: string, path: string, image = '/art/juwa3x-og.png') {
   const share = image === '/art/juwa3x-og.png'

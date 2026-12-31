@@ -2,23 +2,23 @@ import {socials} from '../socials';
 import {pageMeta} from '../seo';
 
 export const metadata = pageMeta(
-  'Juwa777 Help | Download, Login & App Support | juwa3x.com',
-  'Juwa777 help for the Android and iOS download, login, bonuses, and app troubleshooting. Account mail is support@juwagame.com. Entertainment only. 18+.',
+  'Contact JUWA3X | Juwa 777 Guide Help',
+  'Contact JUWA3X about a guide on juwa3x.com. Juwa 777 account help is support@juwagame.com. 18+.',
   '/contact',
 );
 
 export default function Contact() {
   return (
     <main className="wrap contact-page">
-      <p className="eyebrow">JUWA777 HELP</p>
-      <h1>Juwa777 help</h1>
-      <p className="display-sub">Download, login,<br/><em>and app fixes.</em></p>
-      <p className="dek">Juwa777, also called Juwa 777, is a free social gaming app for Android and iOS with slots, fish shooting games, and keno. Use the guides below for the download, the bonus, and the app. Account, login, and balance help is support@juwagame.com. Entertainment only. 18+.</p>
-      <nav className="guide-links" aria-label="Juwa777 guides">
-        <a href="/faq">Juwa777 FAQ</a>
+      <p className="eyebrow">JUWA3X CONTACT</p>
+      <h1>Contact JUWA3X</h1>
+      <p className="display-sub">Guide corrections,<br/><em>not official Juwa support.</em></p>
+      <p className="dek">Use the pages below for the Juwa 777 download, login, and app fixes. Account, login, and balance help is support@juwagame.com.</p>
+      <nav className="guide-links" aria-label="Juwa 777 guides">
+        <a href="/faq">Juwa 777 FAQ</a>
         <a href="/journal/juwa777-download-guide">Download Juwa 777</a>
-        <a href="/journal/juwa777-no-deposit-bonus">Juwa 777 bonus</a>
-        <a href="/journal/juwa777-app-troubleshooting">Juwa777 troubleshooting</a>
+        <a href="/journal/juwa777-login">Juwa 777 login</a>
+        <a href="/journal/juwa777-app-troubleshooting">Troubleshooting</a>
       </nav>
       <div className="contact-grid">
         <section className="support-card">
@@ -55,7 +55,7 @@ export default function Contact() {
         <p>Our Facebook page link is coming soon. Once connected, you can follow our stories or message us there. This page does not send messages yet.</p>
         <span className="contact-status">Facebook · Not connected yet</span>
       </section>
-      <p>JUWA3X is an independent guide to Juwa777, not the official Juwa service. Juwa777 account help is support@juwagame.com.</p>
+      <p>Juwa777 account help is support@juwagame.com.</p>
       <a className="button" href="/faq">Open the Juwa777 FAQ →</a>
     </main>
   );
