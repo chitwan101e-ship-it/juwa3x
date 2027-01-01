@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 640 360" fill="none">
+<defs>
+ <radialGradient id="bg" r=".72"><stop stop-color="#bc3e52"/><stop offset=".7" stop-color="#431128"/><stop offset="1" stop-color="#190f28"/></radialGradient>
+ <linearGradient id="body" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ffae96"/><stop offset=".6" stop-color="#bc3e52"/><stop offset="1" stop-color="#431128"/></linearGradient>
+ <linearGradient id="ink" x2=".75" y2="1"><stop stop-color="#bc3e52"/><stop offset=".7" stop-color="#180f34"/><stop offset="1" stop-color="#0a0816"/></linearGradient>
+ <linearGradient id="g" x1=".22" x2=".7" y2="1"><stop stop-color="#fffae6"/><stop offset=".24" stop-color="#ffeb93"/><stop offset=".64" stop-color="#ffbb40"/><stop offset="1" stop-color="#e66d24"/></linearGradient>
+ <linearGradient id="rim" x2=".65" y2="1"><stop stop-color="#ffea9e"/><stop offset=".37" stop-color="#cd6622"/><stop offset=".7" stop-color="#fff5a5"/><stop offset="1" stop-color="#ffbb40"/></linearGradient>
+ <pattern id="dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#ffae96" opacity=".14"/></pattern>
+ <path id="star" d="M0-16Q2-2 14 0Q2 2 0 16Q-2 2-14 0Q-2-2 0-16Z" fill="#ffeab1"/>
+ <g id="phone">
+  <rect x="-76" y="-125" width="152" height="260" rx="26" fill="#120a28" stroke="#bc3e52" stroke-width="4"/>
+  <rect x="-76" y="-132" width="152" height="260" rx="26" fill="url(#ink)" stroke="url(#body)" stroke-width="6"/>
+  <rect x="-64" y="-120" width="128" height="233" rx="17" fill="url(#bg)" stroke="#ffae96" stroke-opacity=".4"/>
+  <path d="M-64 -103Q-64-120-47-120H47Q64-120 64-103V-78L-64 56Z" fill="#fff" opacity=".08"/>
+  <path d="M-18-108H18M-20 100H20" stroke="#130e2c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M-20 100H20" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g id="check"><circle r="47" fill="#6b2c29"/><circle cy="-5" r="46" fill="url(#g)" stroke="#ffecb4" stroke-width="3"/><path d="M-21-5l15 15 28-31" stroke="#4b1d33" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="lock"><path d="M-46 0v-43a46 46 0 0 1 92 0V0" stroke="#803721" stroke-width="24"/><path d="M-46-6v-43a46 46 0 0 1 92 0V-6" stroke="url(#g)" stroke-width="21"/>
+ <rect x="-81" y="-20" width="162" height="126" rx="28" fill="#873b21"/>
+ <rect x="-81" y="-29" width="162" height="126" rx="28" fill="url(#g)" stroke="#ffeda8" stroke-width="4"/>
+ <path d="M-71 37V-5Q-71-19-57-19H53Z" fill="white" opacity=".26"/>
+ <path d="M-7 37A17 17 0 1 1 7 37L12 62H-12Z" fill="#432048"/></g>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#dot)"/>
+<g stroke="#ffae96" stroke-opacity=".21" fill="none">
+ <circle cx="320" cy="180" r="145"/><circle cx="320" cy="180" r="155" stroke-dasharray="3 8" stroke-width="2"/>
+ <ellipse cx="320" cy="180" rx="294" ry="79" transform="rotate(-18 320 180)"/>
+ <ellipse cx="320" cy="180" rx="289" ry="74" transform="rotate(-18 320 180)"/>
+</g>
+<g fill="#ffae96"><circle cx="118" cy="191" r="5"/><circle cx="507" cy="177" r="5"/><circle cx="205" cy="301" r="4"/></g>
+<use href="#star" transform="translate(139 104) scale(1.25)"/><use href="#star" transform="translate(155 87) scale(.47)"/>
+<use href="#star" transform="translate(525 238) scale(.89)"/><use href="#star" transform="translate(459 62) scale(.7)"/>
+<ellipse cx="330" cy="319" rx="133" ry="10" fill="#070312" opacity=".24"/>
+<g transform="translate(319 176) rotate(-14)">
+<path d="M-136-90H136Q150-90 150-76V-28a28 28 0 0 0 0 56V76Q150 90 136 90H-136Q-150 90-150 76V28a28 28 0 0 0 0-56V-76Q-150-90-136-90Z" fill="url(#g)" stroke="#fff2ba" stroke-width="5"/>
+<g stroke="#7d2540" stroke-width="16"><circle cx="-66" cy="-30" r="19"/><circle cx="0" cy="30" r="19"/><path d="M-76 46L8-46" stroke-linecap="round"/></g>
+<path d="M57-82V83" stroke="#9a422f" stroke-dasharray="9 7" stroke-width="5"/>
+<path d="M87-52V52M99-52V52M112-52V52" stroke="#9a422f" stroke-width="7"/></g><use href="#check" transform="translate(429 244) scale(.92)"/>
+</svg>

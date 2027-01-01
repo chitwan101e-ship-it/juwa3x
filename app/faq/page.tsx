@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SupportFaq, {groups} from '../support-faq';
 import {pageMeta, origin, jsonLd} from '../seo';
 
@@ -17,7 +18,7 @@ export default function FaqPage() {
     <main className="wrap contact-page">
       <p className="eyebrow">JUWA3X FAQ</p>
       <h1>Juwa 777 FAQ</h1>
-      <p className="dek">Juwa, Juwa777, and Juwa 777 are names people use for the same app. These answers cover the download, APK, iPhone install, player login, Juwa 2.0, and the games. Account help is support@juwagame.com. This page does not collect a password.</p>
+      <p className="dek">Find <Link prefetch={false} href="/journal/juwa777-download-guide">Android and iPhone setup instructions</Link>, <Link prefetch={false} href="/journal/juwa777-login">player login help</Link> and answers about the games. JUWA3X is an independent guide.</p>
       <SupportFaq/>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({
         '@context': 'https://schema.org',

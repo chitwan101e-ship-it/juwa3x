@@ -3,7 +3,7 @@ import {pageMeta} from './seo';
 
 export const metadata = pageMeta(
   'JUWA3X | Juwa 777 Guides for Download, Login & Games',
-  'Juwa 777 guides on juwa3x.com: Android and iPhone download, login help, slots, fish games, keno, and the FAQ. 18+.',
+  'JUWA3X is an independent guide to Juwa 777. Find Android and iPhone setup steps, player login help, app fixes and an illustrated game gallery. 18+.',
   '/',
 );
 

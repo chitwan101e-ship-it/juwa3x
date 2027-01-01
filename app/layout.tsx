@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import {SiteHeader, SiteFooter} from './site-shell';
 import {JoinNowPopup} from './join-now';
+import {SponsorBar} from './partner-offer';
 import {origin, jsonLd} from './seo';
 
 export const metadata: Metadata = {
@@ -24,8 +25,9 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <SiteHeader/>
         <div id="main-content">{children}</div>
         <SiteFooter/>
+        <SponsorBar/>
         <JoinNowPopup/>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({'@context': 'https://schema.org', '@type': 'WebSite', name: 'JUWA3X', url: origin, description: 'Juwa 777 guides on juwa3x.com for download, login, slots, fish games, keno, and the FAQ.', alternateName: ['juwa3x.com', 'JUWA3X guides']})}}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({'@context': 'https://schema.org', '@type': 'WebSite', name: 'JUWA3X', url: origin, description: 'Independent Juwa 777 setup, login and game guides from JUWA3X.', alternateName: 'juwa3x.com'})}}/>
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({'@context': 'https://schema.org', '@type': 'Organization', name: 'JUWA3X', url: origin, logo: origin + '/art/juwa3x-logo.png', description: 'Juwa 777 guides, game covers, and download help on juwa3x.com.'})}}/>
       </body>
     </html>

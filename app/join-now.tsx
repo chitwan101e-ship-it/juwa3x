@@ -1,77 +1,69 @@
 'use client';
-import {useEffect, useState} from 'react';
+import Link from 'next/link';
+import {useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {ArrowUpRight, X} from 'lucide-react';
+import {PartnerOffer} from './partner-offer';
 
 const openEvent = 'juwa3x-join-now';
-const clashUrl = 'https://clashcasino.us';
-
-export function openJoinNow() {
-  window.dispatchEvent(new Event(openEvent));
-}
 
 export function JoinNowButton({className, iconSize = 17}: {className: string; iconSize?: number}) {
   return (
-    <button className={className} type="button" onClick={openJoinNow}>
-      Join now <ArrowUpRight size={iconSize}/>
+    <button className={className} type="button" aria-haspopup="dialog" onClick={event => {
+      event.currentTarget.focus({preventScroll: true});
+      window.dispatchEvent(new Event(openEvent));
+    }}>
+      Join options <ArrowUpRight size={iconSize} aria-hidden="true"/>
     </button>
   );
 }
 
 export function JoinNowPopup() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  return <JoinDialog key={usePathname()}/>;
+}
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+function JoinDialog() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     function show() { setOpen(true); }
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false);
-    }
     window.addEventListener(openEvent, show);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener(openEvent, show);
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener(openEvent, show);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previous; };
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
   }, [open]);
 
   if (!open) return null;
+  function close() { ref.current?.close(); }
 
   return (
-    <div className="join-overlay" onClick={() => setOpen(false)}>
-      <div className="join-dialog" role="dialog" aria-modal="true" aria-labelledby="join-title" onClick={event => event.stopPropagation()}>
-        <button className="join-close" type="button" aria-label="Close join options" onClick={() => setOpen(false)}><X size={18}/></button>
+    <dialog ref={ref} className="join-dialog" aria-labelledby="join-title" aria-describedby="join-description"
+      onClose={() => setOpen(false)} onClick={event => {
+        if (event.target === event.currentTarget) close();
+      }}>
+      <div className="join-content">
+        <button className="join-close" type="button" aria-label="Close join options" onClick={close}><X size={18}/></button>
         <p className="eyebrow">JUWA3X</p>
         <h2 id="join-title">Choose where to go</h2>
-        <p className="join-lead">Guides stay on juwa3x.com. Clash Casino is a sponsored partner with a 100% first deposit match.</p>
+        <p className="join-lead" id="join-description">The setup and login guides stay on JUWA3X. Sponsor links open in a new tab.</p>
         <div className="join-options">
-          <a className="join-option" href="/journal/juwa777-download-guide">
-            <strong>Download Juwa 777</strong>
-            <span>Android APK and iPhone install steps</span>
-          </a>
-          <a className="join-option" href="/journal/juwa777-login">
-            <strong>Juwa 777 login</strong>
-            <span>Player sign-in help on juwa3x.com</span>
-          </a>
-          <a className="join-option join-partner" href={clashUrl} target="_blank" rel="sponsored noreferrer">
-            <span className="join-sponsored">Sponsored</span>
-            <strong>100% first deposit match</strong>
-            <span>New players on Clash Casino. Confirm terms on clashcasino.us.</span>
-            <span className="join-partner-cta">Play on Clash Casino <ArrowUpRight size={16}/></span>
-          </a>
+          <Link prefetch={false} className="join-option" onClick={close} href="/journal/juwa777-download-guide">
+            <strong>Juwa 777 download guide</strong>
+            <span>Android APK and iPhone setup</span>
+          </Link>
+          <Link prefetch={false} className="join-option" onClick={close} href="/journal/juwa777-login">
+            <strong>Juwa 777 login help</strong>
+            <span>Find your player account or troubleshoot sign-in</span>
+          </Link>
+          <PartnerOffer/>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

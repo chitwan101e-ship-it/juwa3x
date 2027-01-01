@@ -7,8 +7,13 @@ const scrollDelay = 2000;
 const idleDelay = 2 * 60 * 1000;
 
 export default function FacebookPhone() {
-  const [visible, setVisible] = useState(false);
   const path = usePathname();
+  if (path === '/contact' || path === '/games' || path?.startsWith('/games/')) return null;
+  return <PhoneInvitation key={path}/>;
+}
+
+function PhoneInvitation() {
+  const [visible, setVisible] = useState(false);
   const closeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -26,7 +31,6 @@ export default function FacebookPhone() {
       idleTimer.id = 0;
     }
     function show() {
-      if (path === '/contact' || path === '/game-worlds') return;
       clearScroll();
       clearIdle();
       dismissed = false;
@@ -52,16 +56,7 @@ export default function FacebookPhone() {
       armIdle();
     }
 
-    setVisible(false);
     closeRef.current = close;
-    if (path === '/contact' || path === '/game-worlds') {
-      return () => {
-        clearScroll();
-        clearIdle();
-        closeRef.current = () => {};
-      };
-    }
-
     function onScroll() {
       if (dismissed) {
         armIdle();
@@ -86,7 +81,7 @@ export default function FacebookPhone() {
       window.removeEventListener('scroll', onScroll);
       for (const name of activity) window.removeEventListener(name, onActivity);
     };
-  }, [path]);
+  }, []);
 
   if (!visible) return null;
   return (
@@ -97,7 +92,7 @@ export default function FacebookPhone() {
       <span className="phone-brand">JUWA3X · LET’S CONNECT</span>
       <h2>Follow the stories.<br/>Say hello.</h2>
       <p>Find us on Facebook or send a message when our page goes live.</p>
-      <a href="/contact#facebook">Facebook · Coming soon <span aria-hidden="true">↗</span></a>
+      <a href="/contact">Facebook · Coming soon <span aria-hidden="true">↗</span></a>
     </aside>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
+import {GuideArt} from './guide-art';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight} from 'lucide-react';
+import {ArrowRight,ChevronLeft,ChevronRight} from 'lucide-react';
 import type {Story} from './stories';
 
 export function BlogSlider({articles}:{articles:Story[]}){
@@ -43,8 +44,8 @@ export function BlogSlider({articles}:{articles:Story[]}){
    </div>
   </div>
   <div className="journal-track" ref={track} tabIndex={0} aria-label="Juwa777 blog stories">
-   {articles.map(a=><a href={'/journal/'+a.slug} key={a.slug} className={'story journal-slide'+(a.slug==='character-design'?' characters-slide':'')}>
-    <div className={'story-image '+(a.slug==='character-design'?'characters-image':'')}><img src={a.image} alt={a.alt} loading="lazy"/><span className="image-arrow"><ArrowUpRight/></span></div>
+   {articles.map(a=><a href={'/journal/'+a.slug} key={a.slug} className="story journal-slide">
+    <GuideArt story={a}/>
     <div className="story-copy"><p className="eyebrow">{a.category} / {a.read} MIN READ</p><h3>{a.title}</h3><p>{a.description}</p><span className="read-link">Read the Juwa777 guide <ArrowRight size={17}/></span></div>
    </a>)}
   </div>

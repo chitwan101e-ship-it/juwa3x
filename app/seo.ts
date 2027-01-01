@@ -5,11 +5,12 @@ export function pageMeta(title: string, description: string, path: string, image
   const share = image === '/art/juwa3x-og.png'
     ? {url: origin + image, width: 1200, height: 630, alt: shareAlt}
     : {url: origin + image, alt: title};
+  const canonical = new URL(path, origin).href;
   return {
     title,
     description,
-    alternates: {canonical: origin + path},
-    openGraph: {title, description, url: origin + path, siteName: 'JUWA3X', type: 'website' as const, images: [share]},
+    alternates: {canonical: canonical},
+    openGraph: {title, description, url: canonical, siteName: 'JUWA3X', type: 'website' as const, images: [share]},
     twitter: {card: 'summary_large_image' as const, title, description, images: [origin + image]},
   };
 }

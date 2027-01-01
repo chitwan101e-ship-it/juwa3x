@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -13,10 +14,10 @@ export default function NotFound() {
       <h1>Page not found</h1>
       <p className="dek">That address is not a page on this Juwa777 guide. Try the download guide, the games, or the FAQ.</p>
       <nav className="guide-links" aria-label="Juwa777 guides">
-        <a href="/">Juwa777 guides</a>
-        <a href="/journal/juwa777-download-guide">Download Juwa 777</a>
-        <a href="/game-worlds">Juwa777 games</a>
-        <a href="/faq">Juwa777 FAQ</a>
+        <Link prefetch={false} href="/">Juwa777 guides</Link>
+        <Link prefetch={false} href="/journal/juwa777-download-guide">Download Juwa 777</Link>
+        <Link prefetch={false} href="/games">Juwa games</Link>
+        <Link prefetch={false} href="/faq">Juwa777 FAQ</Link>
       </nav>
     </main>
   );

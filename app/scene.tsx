@@ -90,7 +90,8 @@ export default function ArcadeScene({active,roll,outcome='spark',onComplete}:{ac
   frame=requestAnimationFrame(render);
  };
  // Show a coherent still frame before animation starts, including reduced-motion mode.
- dice.forEach(d=>d.rotation.set(.4,.5,.2));renderer.render(scene,camera);setReady(true);frame=requestAnimationFrame(render);
+ dice.forEach(d=>d.rotation.set(.4,.5,.2));renderer.render(scene,camera);
+ frame=requestAnimationFrame(now=>{setReady(!renderer.getContext().isContextLost());render(now)});
  return()=>{cancelAnimationFrame(frame);observer.disconnect();el.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.dispose())}});sparkGeo.dispose();sparkMat.dispose();textures.forEach(t=>t.dispose());renderer.dispose();renderer.domElement.remove()};
  },[]);
  return <div ref={holder} className="three-scene" role="img" aria-label="Decorative three-reel machine and rolling dice">{!ready&&<div className="scene-fallback"><img src="/art/arcade-portal.webp" alt="Chrome dice in an illuminated arcade portal"/></div>}</div>

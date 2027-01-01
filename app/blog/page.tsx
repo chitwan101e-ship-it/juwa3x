@@ -1,4 +1,42 @@
+import {GuideArt} from '../guide-art';
+import {GuideList} from './guide-list';
 import {pageMeta,origin,jsonLd} from '../seo';
 import {articles} from '../stories';
-export const metadata=pageMeta('Juwa 777 Guides | Download, Login, Slots & Fish Games | JUWA3X','Juwa 777 guides on JUWA3X: download, login, Juwa 2.0, slots, fish games, keno, bonuses, and troubleshooting. 18+.','/blog');
-export default function Blog(){return <main className="wrap blog-page"><p className="eyebrow">JUWA 777 GUIDES</p><h1>JUWA3X guides</h1><p className="display-sub">Download, login,<br/><em>and the games.</em></p><p className="dek">Juwa 777 guides on juwa3x.com: what Juwa is, the Android and iPhone download, player login, Juwa 2.0, slots, fish games, keno, bonuses, and app troubleshooting.</p><nav className="blog-context" aria-label="Juwa 777 guides"><a href="/journal/what-is-juwa777">What is Juwa →</a><a href="/journal/juwa777-download-guide">Download Juwa 777 →</a><a href="/journal/juwa777-login">Juwa 777 login →</a><a href="/journal/juwa-2-vs-juwa-777">Juwa 2.0 →</a><a href="/journal/reel-design">Juwa777 slots →</a><a href="/journal/underwater-worlds">Fish games →</a><a href="/journal/juwa777-app-troubleshooting">Troubleshooting →</a><a href="/faq">FAQ →</a></nav><div className="stories">{articles.map(a=><a className="story" href={'/journal/'+a.slug} key={a.slug}><div className="story-image"><img src={a.image} alt={a.alt} loading="lazy"/></div><div className="story-copy"><p className="eyebrow">{a.category} · {a.read} MIN READ</p><h2>{a.title}</h2><p>{a.description}</p><span className="read-link">Read the Juwa777 guide →</span></div></a>)}</div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Juwa777 Blog | JUWA3X',url:origin+'/blog',hasPart:articles.map(a=>({'@type':'BlogPosting',headline:a.title,url:origin+'/journal/'+a.slug}))})}}/></main>}
+
+export const metadata = pageMeta(
+  'Juwa 777 Guides | Setup, Login & Games | JUWA3X',
+  'Browse Juwa 777 guides for Android and iPhone setup, login help, Juwa 2.0, slots, fish games, keno, bonus terms and troubleshooting. 18+.',
+  '/blog',
+);
+
+export default function Blog() {
+  return (
+    <main className="wrap blog-page">
+      <div className="guide-intro">
+        <div>
+          <p className="eyebrow">JUWA3X LIBRARY</p>
+          <h1>Juwa 777 <em>guides</em></h1>
+        </div>
+        <p>Set up the app, fix a login problem or identify a game from a screenshot.</p>
+      </div>
+      <GuideList items={articles.map((a,i) => ({
+        topic: a.category,
+        card: (
+          <a className="story" href={'/journal/'+a.slug} key={a.slug}>
+            <GuideArt story={a} priority={i===0}/>
+            <div className="story-copy">
+              <p className="eyebrow">{a.category} · {a.read} MIN READ</p>
+              <h2>{a.title}</h2>
+              <p>{a.description}</p>
+              <span className="read-link">Read guide →</span>
+            </div>
+          </a>
+        ),
+      }))}/>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({
+        '@context':'https://schema.org','@type':'CollectionPage',name:'Juwa 777 guides | JUWA3X',url:origin+'/blog',
+        hasPart:articles.map(a=>({'@type':'BlogPosting',headline:a.title,url:origin+'/journal/'+a.slug,image:origin+a.image})),
+      })}}/>
+    </main>
+  );
+}

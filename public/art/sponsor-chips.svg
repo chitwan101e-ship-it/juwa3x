@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 104" width="324" height="208" fill="none">
+  <defs>
+    <linearGradient id="metal" x2=".42" y2="1">
+      <stop stop-color="#fffddd"/><stop offset=".32" stop-color="#ffda72"/><stop offset=".63" stop-color="#c96a19"/><stop offset=".88" stop-color="#ffcc4b"/><stop offset="1" stop-color="#fff1b5"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#b24819"/><stop offset=".19" stop-color="#f3a338"/><stop offset=".29" stop-color="#fff0a6"/><stop offset=".37" stop-color="#e08412"/><stop offset=".61" stop-color="#a63212"/><stop offset=".86" stop-color="#ffb238"/><stop offset="1" stop-color="#8c3015"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1=".1" y1="0" x2=".65" y2="1">
+      <stop stop-color="#ff9794"/><stop offset=".2" stop-color="#f82160"/><stop offset=".68" stop-color="#9e073f"/><stop offset="1" stop-color="#460f38"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".4" cy=".22" r=".84"><stop stop-color="#9f3353"/><stop offset=".55" stop-color="#501139"/><stop offset="1" stop-color="#1b0c27"/></radialGradient>
+    <g id="gold">
+      <path d="M-32 0v8a32 10 0 0 0 64 0V0" fill="url(#rim)" stroke="#703012" stroke-width="1.4"/>
+      <ellipse rx="32" ry="10" fill="url(#metal)" stroke="#ffed96" stroke-width="1.3"/>
+      <ellipse rx="26" ry="7" fill="#cf6424" stroke="#ef9f21"/>
+      <ellipse rx="24" ry="6" fill="url(#metal)"/>
+      <path d="M-27 6v7m7-5v7m8-5v7m8-6v7m9-7v7m8-8v7m8-9v7m7-9v6" stroke="#692810" opacity=".5"/>
+    </g>
+    <path id="shine" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12" fill="#fff9c0"/>
+  </defs>
+  <g transform="translate(109 79) rotate(8)">
+    <use href="#gold"/><use href="#gold" y="-10"/><use href="#gold" y="-20"/><use href="#gold" y="-30"/><use href="#gold" y="-40"/>
+  </g>
+  <g transform="translate(59 49) rotate(-22) skewX(-6) scale(.94 1)">
+    <circle cx="5" cy="6" r="44" fill="url(#rim)" stroke="#501336" stroke-width="2"/>
+    <circle r="44" fill="url(#ruby)" stroke="url(#metal)" stroke-width="3"/>
+    <circle r="38" stroke="url(#metal)" stroke-width="9" pathLength="100" stroke-dasharray="6 6.5"/>
+    <circle r="32" stroke="#68052b" stroke-width="2"/>
+    <circle r="30" fill="url(#face)" stroke="url(#metal)" stroke-width="3"/>
+    <circle r="24" stroke="#ffda79" stroke-width="1.5" stroke-dasharray="1 3" opacity=".8"/>
+    <path d="M0-18C-4-11-17-5-17 4C-17 12-8 15-3 9L-6 17H6L3 9C8 15 17 12 17 4C17-5 4-11 0-18Z" fill="url(#metal)" stroke="#fff3a3"/>
+    <path d="M-39-11A41 41 0 0 1 39-11Q3-23-39-11Z" fill="#fff" opacity=".16"/>
+  </g>
+  <use href="#shine" x="40" y="12"/><use href="#shine" x="132" y="36"/>
+  <use href="#shine" transform="translate(106 12) scale(.62)"/><use href="#shine" transform="translate(18 78) scale(.6)"/>
+</svg>

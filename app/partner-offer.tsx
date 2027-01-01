@@ -1,76 +1,91 @@
 'use client';
-import {useEffect, useState} from 'react';
-import {ArrowUpRight, X} from 'lucide-react';
 
-const clashUrl = 'https://clashcasino.us';
-const storageKey = 'juwa3x-partner-offer';
-const showAfter = 220;
-const scrollDelta = 10;
+import {ArrowUpRight, X} from 'lucide-react';
+import {useEffect, useRef, useState} from 'react';
+import {sponsor} from './sponsor';
+
+const linkProps = {target: '_blank', rel: 'sponsored noopener noreferrer'};
 
 export function PartnerOffer() {
-  const [ready, setReady] = useState(false);
+  return (
+    <aside className="partner-offer partner-compact" aria-label="Sponsored by Clash Casino">
+      <div className="partner-copy">
+        <div className="partner-intro">
+          <img src="/art/sponsor-chips.svg" width="84" height="54" alt=""/>
+          <div>
+            <p className="partner-label">Sponsored by Clash Casino <span>18+</span></p>
+            <strong>{sponsor.headline}</strong>
+          </div>
+        </div>
+        <p>{sponsor.details} {sponsor.eligibility}</p>
+      </div>
+      <div className="partner-actions">
+        <a href={sponsor.terms} {...linkProps}>Read the terms</a>
+        <a className="partner-visit" href={sponsor.url} {...linkProps}>
+          Visit Clash Casino <ArrowUpRight size={16} aria-hidden="true"/>
+        </a>
+      </div>
+    </aside>
+  );
+}
+
+export function SponsorBar() {
   const [dismissed, setDismissed] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
+  const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(storageKey) === 'closed') {
-        setDismissed(true);
-        return;
-      }
-    } catch {}
+    const element = bar.current;
+    if (!element || dismissed) return;
+    const root = document.documentElement;
+    const resize = () => root.style.setProperty('--sponsor-height', element.offsetHeight + 'px');
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(element);
 
-    setReady(true);
-    let lastY = window.scrollY;
-    let ticking = false;
-
-    function update() {
-      ticking = false;
-      const y = window.scrollY;
-      const delta = y - lastY;
-      if (Math.abs(delta) < scrollDelta) return;
-      lastY = y;
-      if (y < showAfter) {
-        setVisible(false);
-        return;
-      }
-      setVisible(delta > 0);
-    }
-
+    // Ignore small reversals and rubber-band scrolling at the ends of the page.
+    const scrollTop = () => Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
+    let anchor = scrollTop();
+    let hidden = false;
     function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
+      const y = scrollTop();
+      anchor = hidden ? Math.max(anchor, y) : Math.min(anchor, y);
+      if (Math.abs(y - anchor) < 12 && !(hidden && y === 0)) return;
+      hidden = y > anchor;
+      anchor = y;
+      setHiddenOnScroll(hidden);
     }
 
     window.addEventListener('scroll', onScroll, {passive: true});
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+      root.style.removeProperty('--sponsor-height');
+    };
+  }, [dismissed]);
 
-  function dismiss() {
-    setDismissed(true);
-    setVisible(false);
-    try { sessionStorage.setItem(storageKey, 'closed'); } catch {}
-  }
-
-  if (!ready || dismissed) return null;
-
+  if (dismissed) return null;
   return (
-    <aside
-      className={'partner-offer' + (visible ? ' is-visible' : '')}
-      aria-label="Sponsored Clash Casino offer"
-      aria-hidden={!visible}
-    >
-      <div className="partner-offer-card">
-        <button className="partner-offer-close" type="button" aria-label="Dismiss sponsored offer" tabIndex={visible ? 0 : -1} onClick={dismiss}><X size={16}/></button>
-        <p className="partner-offer-kicker">Sponsored partner</p>
-        <div className="partner-offer-copy">
-          <p className="partner-offer-match"><span>100%</span> first deposit match</p>
-          <p>Clash Casino is a separate play site. JUWA3X does not run the bonus. Read the current terms on clashcasino.us before you join. 18+.</p>
+    <aside ref={bar} className="sponsor-bar" inert={hiddenOnScroll} aria-label="Sponsored offer from Clash Casino">
+      <div className="sponsor-inner" data-nosnippet="">
+        <div className="sponsor-brand">
+          <img src="/art/sponsor-chips.svg" width="118" height="76" alt=""/>
+          <div className="sponsor-identity">
+            <span>Sponsored <b>18+</b></span>
+            <strong>Clash Casino</strong>
+          </div>
         </div>
-        <a className="button partner-offer-cta" href={clashUrl} target="_blank" rel="sponsored noreferrer" tabIndex={visible ? 0 : -1}>
-          See the Clash offer <ArrowUpRight size={17}/>
+        <div className="sponsor-message">
+          <strong className="sponsor-headline"><em>{sponsor.rate}</em>{' '}<span>welcome bonus</span>{' '}<b>up to {sponsor.cap}</b></strong>
+          <span>{sponsor.summary}</span>
+        </div>
+        <a className="sponsor-terms" href={sponsor.terms} {...linkProps} aria-label="Clash Casino offer terms and eligibility">Terms</a>
+        <a className="sponsor-action" href={sponsor.url} {...linkProps} aria-label="Visit Clash Casino (opens in a new tab)">
+          <span>Visit<span> Clash Casino</span></span><ArrowUpRight size={18} aria-hidden="true"/>
         </a>
+        <button className="sponsor-close" type="button" aria-label="Dismiss sponsored offer" onClick={() => setDismissed(true)}>
+          <X size={18} aria-hidden="true"/>
+        </button>
       </div>
     </aside>
   );
